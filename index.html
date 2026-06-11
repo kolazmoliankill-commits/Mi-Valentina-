@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Valentina ♥</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-rosa: #ff2a6d;
+            --neon-azul: #05d9e8;
+            --rosa-oscura: #b5179e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #0b132b 0%, #010409 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        /* --- EFECTO DE LLUVIA --- */
+        .lluvia {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .gota {
+            position: absolute;
+            background: linear-gradient(transparent, rgba(255, 255, 255, 0.3));
+            width: 1.5px;
+            height: 50px;
+            opacity: 0.6;
+            animation: caer linear infinite;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-100px); }
+            100% { transform: translateY(105vh); }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+            max-width: 420px;
+        }
+
+        /* --- CÚPULA DE CRISTAL --- */
+        .cupula {
+            width: 190px;
+            height: 300px;
+            border: 3px solid rgba(5, 217, 232, 0.4);
+            border-radius: 100px 100px 20px 20px;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(5, 217, 232, 0.02), rgba(0,0,0,0.4));
+            box-shadow: 0 0 30px rgba(5, 217, 232, 0.15), inset 0 0 15px rgba(5, 217, 232, 0.1);
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .cupula::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(5, 217, 232, 0.4);
+            border-radius: 50%;
+        }
+
+        /* --- LA ROSA --- */
+        .rosa {
+            position: absolute;
+            top: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .petalos-rosa {
+            position: relative;
+            width: 50px;
+            height: 45px;
+            z-index: 5;
+        }
+
+        .petalo-interno {
+            position: absolute;
+            background: var(--neon-rosa);
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3), 0 0 20px rgba(255, 42, 109, 0.4);
+        }
+
+        .p1 { width: 35px; height: 35px; left: 8px; top: 5px; z-index: 3; background: var(--rosa-oscura); }
+        .p2 { width: 45px; height: 40px; left: 3px; top: 2px; border-radius: 40% 40% 50% 50%; z-index: 2; }
+        .p3 { width: 50px; height: 42px; left: 0; top: 0; border-radius: 50%; z-index: 1; opacity: 0.9; }
+
+        .tallo {
+            width: 4px;
+            height: 140px;
+            background: #1b4332;
+            box-shadow: 0 0 8px rgba(27, 67, 50, 0.6);
+            position: relative;
+            z-index: 2;
+            margin-top: -5px;
+        }
+
+        .hoja {
+            width: 18px;
+            height: 10px;
+            background: #2d6a4f;
+            position: absolute;
+            border-radius: 15px 0 15px 0;
+        }
+        .hoja.izq { left: -16px; top: 40px; transform: rotate(-25deg); }
+        .hoja.der { right: -16px; top: 65px; transform: rotate(45deg); border-radius: 0 15px 0 15px; }
+
+        .base-tierra {
+            width: 120px;
+            height: 10px;
+            background: #0f0f14;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        /* --- PÉTALOS QUE CAEN --- */
+        .petalo-caido {
+            width: 20px;
+            height: 13px;
+            background: var(--neon-rosa);
+            border-radius: 50% 50% 30% 30%;
+            position: absolute;
+            top: 85px;
+            box-shadow: 0 0 12px var(--neon-rosa);
+            z-index: 4;
+        }
+
+        @keyframes caídaSuave {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(180px) rotate(85deg); top: 85px; }
+        }
+
+        /* --- TEXTOS --- */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #fff;
+            font-size: 2.5rem;
+            margin: 0 0 5px 0;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        .mensaje {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            min-height: 90px;
+            color: #d1d5db;
+            padding: 0 15px;
+            transition: opacity 0.4s ease;
+            font-weight: 400;
+        }
+
+        /* --- BOTÓN --- */
+        .btn-interact {
+            background: linear-gradient(135deg, #ff2a6d, #9e0031);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 42, 109, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-interact:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px var(--neon-rosa);
+        }
+
+        .btn-interact:disabled {
+            background: #334155;
+            box-shadow: none;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lluvia" id="lluvia-box"></div>
+
+    <div class="container">
+        <h1>Para mi Valentina Hermosa ✨</h1>
+        
+        <div class="cupula">
+            <div class="rosa">
+                <div class="petalos-rosa">
+                    <div class="petalo-interno p1"></div>
+                    <div class="petalo-interno p2"></div>
+                    <div class="petalo-interno p3"></div>
+                </div>
+                <div class="tallo">
+                    <div class="hoja izq"></div>
+                    <div class="hoja der"></div>
+                </div>
+            </div>
+            <div class="base-tierra"></div>
+        </div>
+
+        <div class="mensaje" id="texto-mensaje">
+            Sé que estás pasando por momentos difíciles y que a veces te sientes sola, mi amor... Pero hice esto para recordarte lo muchísimo que te amo. Toca el botón.
+        </div>
+
+        <button class="btn-interact" id="btn-accion">Desprender un pétalo ♥</button>
+    </div>
+
+    <script>
+        // 1. Efecto Lluvia
+        const lluviaBox = document.getElementById('lluvia-box');
+        const gotas = 65;
+        for (let i = 0; i < gotas; i++) {
+            const gota = document.createElement('div');
+            gota.classList.add('gota');
+            gota.style.left = Math.random() * 100 + 'vw';
+            gota.style.animationDuration = (Math.random() * 0.8 + 0.6) + 's';
+            gota.style.animationDelay = Math.random() * 2 + 's';
+            lluviaBox.appendChild(gota);
+        }
+
+        // 2. TEXTOS DE AMOR PROGRESIVOS PARA VALENTINA
+        const mensajesValentina = [
+            "Quiero que recuerdes que no estás sola ni un solo segundo, Valentina. Aunque el día se ponga gris, yo estoy aquí abrazándote con el pensamiento. 🌧️❤️",
+            "Me duele cuando te sientes triste o solita, pero mi misión va a ser siempre recordarte lo increíble, hermosa y fuerte que eres. Te amo demasiado. 🥰",
+            "Está bien no poder con todo a veces, mi niña. Cuando sientas que te faltan las fuerzas, apóyate en mí, que yo te cuido y te sostengo. 🌹",
+            "Cada pétalo que cae es una promesa: prometo estar para ti en cada tormenta, escucharte siempre y recordarte que eres lo más bonito de mi vida. 💖",
+            "Mi amor por ti es real, gigante y fuerte, y va a durar muchísimo más de lo que tarde en caer el último pétalo. Eres mi reina, Valentina. Gracias por existir. 👑🔒"
+        ];
+
+        let clickCount = 0;
+        const btnAccion = document.getElementById('btn-accion');
+        const textoMensaje = document.getElementById('texto-mensaje');
+        const cupula = document.querySelector('.cupula');
+
+        // 3. Mecánica interactiva
+        btnAccion.addEventListener('click', () => {
+            if (clickCount >= mensajesValentina.length) return;
+
+            btnAccion.disabled = true;
+
+            const petalo = document.createElement('div');
+            petalo.classList.add('petalo-caido');
+            petalo.style.left = (85 + (Math.random() * 14 - 7)) + 'px'; 
+            petalo.style.animation = 'caídaSuave 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards';
+            cupula.appendChild(petalo);
+
+            setTimeout(() => {
+                textoMensaje.style.opacity = 0;
+                
+                setTimeout(() => {
+                    textoMensaje.innerHTML = mensajesValentina[clickCount];
+                    textoMensaje.style.opacity = 1;
+                    clickCount++;
+
+                    if (clickCount < mensajesValentina.length) {
+                        btnAccion.disabled = false;
+                        btnAccion.textContent = "Ver el siguiente mensaje ♥";
+                    } else {
+                        btnAccion.disabled = false;
+                        btnAccion.textContent = "Te amo con toda mi alma, Valentina 💕";
+                        btnAccion.style.background = "linear-gradient(135deg, #05d9e8, #0056b3)";
+                        btnAccion.style.boxShadow = "0 5px 20px rgba(5, 217, 232, 0.4)";
+                        
+                        btnAccion.onclick = () => {
+                            textoMensaje.innerHTML = "Espero haberte sacado una sonrisa y recordarte lo importante que eres para mí. Cuando te sientas sola, vuelve aquí. Siempre tuyo, mi amor. 🥰✨";
+                            btnAccion.style.display = 'none';
+                        };
+                    }
+                }, 400);
+
+            }, 2100);
+        });
+    </script>
+</body>
+</html>
